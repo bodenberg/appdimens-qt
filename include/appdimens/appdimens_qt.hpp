@@ -619,7 +619,11 @@ public:
     Q_INVOKABLE qreal spaceW(qreal percent) const { return ad_space_w(&m_m, percent); }
     Q_INVOKABLE qreal spaceH(qreal percent) const { return ad_space_h(&m_m, percent); }
     Q_INVOKABLE qreal mm(qreal v) const { return ad_mm(&m_m, v); }
+    Q_INVOKABLE qreal cm(qreal v) const { return ad_cm(&m_m, v); }
     Q_INVOKABLE qreal inch(qreal v) const { return ad_inch(&m_m, v); }
+    /// Corner radius of a circle, in the unit of the argument: `radiusFromDiameter(mm(10))`.
+    Q_INVOKABLE qreal radiusFromDiameter(qreal v) const { return ad_radius_from_diameter(v); }
+    Q_INVOKABLE qreal radiusFromCircumference(qreal v) const { return ad_radius_from_circumference(v); }
     Q_INVOKABLE QString styleSheet(const QString &templ) const { return expandStyleSheet(m_m, templ); }
 
     /// Applies `templ` (with tokens) to `w` now and on every change.

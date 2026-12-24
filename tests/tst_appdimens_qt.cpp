@@ -48,6 +48,10 @@ private slots:
         QCOMPARE(s.ssp(14), 35.0);
         QCOMPARE(s.hdpLwFactor(), 1024.0 / 300.0);  // portrait → height
         QCOMPARE(s.spaceW(50), 300.0);
+        QVERIFY(qAbs(s.cm(2.5) - s.mm(25)) < 1e-3);
+        QVERIFY(qAbs(s.inch(1) - s.mm(25.4)) < 1e-3);
+        QCOMPARE(s.radiusFromDiameter(100), 50.0);
+        QVERIFY(qAbs(s.radiusFromCircumference(100) - 15.9154943) < 1e-4);
         QVERIFY(s.portrait());
         QCOMPARE(s.styleSheet("QPushButton{padding:16sdp;color:#1d4ed8;border:1px}"),
                  QString("QPushButton{padding:32.00px;color:#1d4ed8;border:1px}"));
