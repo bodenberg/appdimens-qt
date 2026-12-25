@@ -38,7 +38,7 @@ Window { id: win; DimensScope { id: ad; target: win }   // per-window scope (mul
 Every family token is a function applied to a value, exactly like the other AppDimens libraries — 172 of them: `sdp hdp
 wdp ssp sem asdp assp ftsdp flsdp pwsdp logsdp dgsdp prsdp fsdp isdp psdp dsdp`, the `a`/`i` variants and the
 `Ph/Lh/Pw/Lw` inverters. They are **reactive**: a binding such as `width: AppDimens.sdp(120)` re-evaluates when the window,
-screen or DPR changes. Also `dimen("16sdp")`, `resolve("sdpPh", 16)`, `spaceW(50)`, `mm(5)`, `styleSheet(...)` (reactive
+screen or DPR changes. Also `dimen("16sdp")`, `resolve("sdpPh", 16)`, `spaceW(50)`, `mm(5)`, `radiusFromDiameter(mm(10))`, `styleSheet(...)` (reactive
 too) and the raw factors as properties: `AppDimens.factors.sdp`.
 
 ## Widgets

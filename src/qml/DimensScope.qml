@@ -16,7 +16,10 @@ QtObject {
     function spaceW(p) { return p * 0.01 * core.width }
     function spaceH(p) { return p * 0.01 * core.height }
     function mm(v) { void core.revision; return core.mm(v) }
+    function cm(v) { void core.revision; return core.cm(v) }
     function inch(v) { void core.revision; return core.inch(v) }
+    function radiusFromDiameter(v) { return core.radiusFromDiameter(v) }
+    function radiusFromCircumference(v) { return core.radiusFromCircumference(v) }
     function styleSheet(t) { void core.revision; return core.styleSheet(t) }
     function refresh() { return core.refresh() }
     // Snapshot
