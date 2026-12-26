@@ -56,6 +56,24 @@ qreal title = 20_assp;
 const ad_metrics &m = ad->metrics();    // core hot path: ad_sdp(&m, 16), ad_ftsdp_px(&m, 24)
 ```
 
+## Example app
+
+[`examples/showcase`](examples/showcase) shows everything in one window, twice: with Widgets
+([widgets.cpp](examples/showcase/widgets.cpp)) and in QML ([Main.qml](examples/showcase/qml/Main.qml)). It has the 12 strategies
+side by side, axis variants and suffixes, custom strategies (editable JSON, a text formula and a C++ function), resize, a ruler
+in real millimetres, text with the font scale, orientation, device type and split screen.
+
+![Pages of the example app](docs/images/showcase.png)
+
+```bash
+cmake -B build && cmake --build build
+./build/appdimens-qt-showcase                  # Widgets; resize the window: every size follows
+./build/appdimens-qt-showcase-qml              # QML
+./build/appdimens-qt-showcase --check shots    # checks every page in three sizes and saves the screens
+```
+
+The smallest programs are [`examples/widgets`](examples/widgets/main.cpp) and [`examples/qml`](examples/qml/main.qml).
+
 ## Where values come from
 
 | Input | Source |
@@ -125,7 +143,7 @@ Same token names and the same math on every platform — [hub](https://github.co
 **AppDimens para Qt** (Qt 5.12+ e Qt 6, Widgets e QML, Windows/macOS/Linux/Android/iOS/embarcado). No QML use
 `width: AppDimens.sdp(120)` e `font.pixelSize: AppDimens.ssp(14)` (o mesmo padrão `16.sdp` / `sdp(16)` da família); em C++ `ad->sdp(16)`, `AppDimens::sdp(16)` ou `16_sdp`; em Widgets use `bindStyleSheet(w, "padding: 16sdp")`.
 Acompanha o tamanho da janela, o devicePixelRatio de cada monitor (inclusive fracionário), o DPI, a rotação e a troca de
-monitor, sem polling.
+monitor, sem polling. O aplicativo de exemplo completo, em Widgets e em QML, está em [`examples/showcase`](examples/showcase).
 
 ## Author
 
