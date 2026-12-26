@@ -5,6 +5,9 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 # One run per change: a branch with a pull request used to run everything twice, and macOS runners are scarce.
 concurrency:
   group: ci-${{ github.ref }}
@@ -21,8 +24,9 @@ jobs:
           - { os: windows-latest, qt: "6.8.*" }
           - { os: macos-latest,   qt: "6.10.*" }   # Qt 6.8 still links AGL, gone from the current macOS SDK
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: jurplel/install-qt-action@v4
         with: { version: "${{ matrix.qt }}", cache: true }
       - run: cmake -B build -DCMAKE_BUILD_TYPE=Release
@@ -38,8 +42,9 @@ jobs:
           QT_QPA_PLATFORM=offscreen ./qmake_check
   generated:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: generated token API is up to date
         run: python3 tools/gen_properties.py --check
   conformance:
@@ -47,11 +52,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7
         with:
           repository: bodenberg/appdimens
-          ref: 7659960462d9c738cef18a2fa6aecde425656ccc   # the version of the shared cases this library passes
+          ref: 8939c4127c8d557fbb13186ad537576a9407e872   # the version of the shared cases this library passes
           path: hub
           sparse-checkout: conformance
       - name: every shared case passes (float, double, no-libm)
