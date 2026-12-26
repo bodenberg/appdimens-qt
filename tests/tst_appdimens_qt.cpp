@@ -55,6 +55,12 @@ private slots:
         QVERIFY(s.portrait());
         QCOMPARE(s.styleSheet("QPushButton{padding:16sdp;color:#1d4ed8;border:1px}"),
                  QString("QPushButton{padding:32.00px;color:#1d4ed8;border:1px}"));
+        ad_metrics m;
+        ad_metrics_make(&m, 400, 760, 1, 1);
+        QCOMPARE(AppDimens::expandStyleSheet(m, "a{font-size:13ssp;padding:13sdp} b{/*x*/ FONT : bold 13ssp \"Sans\";margin-top:1sdp}"),
+                 QString("a{font-size:17px;padding:17.33px} b{/*x*/ FONT : bold 17px \"Sans\";margin-top:1.33px}"));
+        QCOMPARE(AppDimens::expandStyleSheet(m, "<b style=\"font-size:14ssp\">font-size: 16sdp</b>"), QString("<b style=\"font-size:19px\">font-size: 21.33px</b>"));
+        QCOMPARE(AppDimens::expandStyleSheet(m, "font-size: 0.1sdp"), QString("font-size: 1px"));
     }
     void tracksWindow() {
         QWindow w;
@@ -83,6 +89,22 @@ private slots:
         QCOMPARE(b.styleSheet(), QString("QPushButton { padding: 10.00px; }"));
         b.resize(900, 900);
         QTRY_COMPARE(b.styleSheet(), QString("QPushButton { padding: 30.00px; }"));
+    }
+    void widgetFontSize() {   // what Qt really applies, also in a widget that is not on screen
+        QWidget w;
+        QPushButton shown("ok", &w), hidden("ok", &w);
+        hidden.hide();
+        w.resize(400, 760);
+        Scope s(&w);
+        s.bindStyleSheet(&w, "QPushButton { font-size: 13ssp; }");
+        w.show();
+        QTRY_COMPARE(s.width(), 400.0);
+        shown.ensurePolished(); hidden.ensurePolished();
+        QCOMPARE(shown.font().pixelSize(), 17);
+        QCOMPARE(hidden.font().pixelSize(), 17);
+        w.resize(600, 1000);
+        QTRY_COMPARE(shown.font().pixelSize(), 26);
+        QTRY_COMPARE(hidden.font().pixelSize(), 26);
     }
 #endif
 #ifdef HAVE_QUICK

@@ -1,0 +1,9 @@
+<RCC>
+  <qresource prefix="/showcase">
+    <file>Main.qml</file>
+    <file>Label.qml</file>
+    <file>Page.qml</file>
+    <file>PushButton.qml</file>
+    <file>Slider.qml</file>
+  </qresource>
+</RCC>
