@@ -2,10 +2,14 @@
 // `appdimens-qt-showcase-qml --check [dir]` walks through every page in three window sizes, checks the results,
 // saves the screens to `dir` when given, and exits with 1 if something is wrong.
 #include <QDir>
+#include <QElapsedTimer>
 #include <QGuiApplication>
 #include <QImage>
+#include <QPainter>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
+#include <QQuickItem>
+#include <QQuickItemGrabResult>
 #include <QQuickWindow>
 #include <QTextStream>
 #include "showcase.hpp"
@@ -14,6 +18,22 @@ static int warnings = 0;
 static void countWarnings(QtMsgType type, const QMessageLogContext &, const QString &message) {
     if (type != QtDebugMsg && type != QtInfoMsg && message.contains(".qml")) warnings++;   // a broken binding
     QTextStream(stderr) << message << "\n";
+}
+
+// QQuickWindow::grabWindow() returns an empty image in Qt 5 without a screen (offscreen platform), so grab the content.
+static QImage grab(QQuickWindow *w) {
+    const auto result = w->contentItem()->grabToImage();
+    if (!result) return QImage();
+    bool ready = false;
+    QObject::connect(result.data(), &QQuickItemGrabResult::ready, [&ready] { ready = true; });
+    QElapsedTimer timer;
+    timer.start();
+    while (!ready && timer.elapsed() < 5000) QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+    if (!ready || result->image().isNull()) return QImage();
+    QImage image(result->image().size(), QImage::Format_RGB32);
+    image.fill(w->color());
+    QPainter(&image).drawImage(0, 0, result->image());
+    return image;
 }
 
 static int check(QQuickWindow *w, Showcase &demo, const QString &shots) {
@@ -34,8 +54,9 @@ static int check(QQuickWindow *w, Showcase &demo, const QString &shots) {
             report(demo.check());
             if (QSizeF(ad->width(), ad->height()) != QSizeF(w->size())) report({"the scope follows the window size"});
             if (ad->landscape() != (w->width() > w->height())) report({"the orientation follows the window"});
-            const QImage image = w->grabWindow();
-            if (!shots.isEmpty() && !image.save(QString("%1/%2x%3-%4-%5.png").arg(shots).arg(size.width()).arg(size.height()).arg(i + 1).arg(pages[i])))
+            const QImage image = grab(w);
+            if (image.isNull()) report({"drawing the screen"});
+            else if (!shots.isEmpty() && !image.save(QString("%1/%2x%3-%4-%5.png").arg(shots).arg(size.width()).arg(size.height()).arg(i + 1).arg(pages[i])))
                 report({"saving the screen"});
         }
     }
