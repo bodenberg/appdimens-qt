@@ -10,10 +10,11 @@ Window {
     visible: true
     width: 400; height: 760
     title: "AppDimens for QML"
-    color: "white"
 
     readonly property var pages: ["Strategies", "Custom", "Resize", "Units", "Text", "Window"]
     property int page: 0
+
+    Rectangle { anchors.fill: parent; color: "white" }
 
     Flickable {
         id: tabs

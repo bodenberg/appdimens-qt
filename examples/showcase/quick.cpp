@@ -5,7 +5,6 @@
 #include <QElapsedTimer>
 #include <QGuiApplication>
 #include <QImage>
-#include <QPainter>
 #include <QQmlApplicationEngine>
 #include <QQmlContext>
 #include <QQuickItem>
@@ -29,11 +28,7 @@ static QImage grab(QQuickWindow *w) {
     QElapsedTimer timer;
     timer.start();
     while (!ready && timer.elapsed() < 5000) QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
-    if (!ready || result->image().isNull()) return QImage();
-    QImage image(result->image().size(), QImage::Format_RGB32);
-    image.fill(w->color());
-    QPainter(&image).drawImage(0, 0, result->image());
-    return image;
+    return result->image();
 }
 
 static int check(QQuickWindow *w, Showcase &demo, const QString &shots) {
