@@ -34,6 +34,7 @@ inline constexpr const char *version() { return AD_VERSION_STRING; }
 
 /// Expands AppDimens tokens ("16sdp", "14ssp", "50spaceW") inside any text — Qt Style
 /// Sheets, QML strings, HTML — to "<n>px". Plain units, hex colours and identifiers stay.
+/// Font sizes become whole pixels: Qt ignores `font-size: 17.33px`.
 QString expandStyleSheet(const ad_metrics &m, const QString &templ);
 
 class Scope : public QObject {

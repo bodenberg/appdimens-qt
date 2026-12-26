@@ -23,6 +23,20 @@ static inline bool isIdent(char c) {
 static inline bool isDigit(char c) { return c >= '0' && c <= '9'; }
 static inline bool isAlpha(char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'); }
 
+// Is `out` in the middle of a `font-size:` or `font:` declaration? Qt reads those sizes as whole pixels and ignores
+// the declaration when they have decimals.
+static bool inFontSize(const QByteArray &out) {
+    int start = int(out.size());
+    while (start > 0 && !std::strchr("{};\"'", out[start - 1])) --start;
+    const int colon = int(out.indexOf(':', start));
+    if (colon < 0) return false;
+    QByteArray name = out.mid(start, colon - start);
+    const int comment = int(name.lastIndexOf("*/"));
+    if (comment >= 0) name = name.mid(comment + 2);
+    name = name.trimmed().toLower();
+    return name == "font-size" || name == "font";
+}
+
 QString expandStyleSheet(const ad_metrics &m, const QString &templ) {
     const QByteArray src = templ.toUtf8();
     const char *s = src.constData();
@@ -52,7 +66,8 @@ QString expandStyleSheet(const ad_metrics &m, const QString &templ) {
                     ad_real v = 0;
                     size_t used = 0;
                     if (ad_dimen_n(&m, s + i, size_t(k - i), &v, &used) && int(used) == k - i) {
-                        out.append(QByteArray::number(double(v), 'f', 2));
+                        if (inFontSize(out)) out.append(QByteArray::number(qMax(1, qRound(double(v)))));
+                        else out.append(QByteArray::number(double(v), 'f', 2));
                         out.append("px");
                         i = k;
                         continue;
