@@ -4,7 +4,7 @@
 
 **Write `AppDimens.sdp(16)` once — the same token as `16.sdp` on Android, iOS and Flutter or `sdp(16)` on the Web. It looks right on a phone, a tablet, a 4K monitor at 150 %, a car head unit, a kiosk or an embedded `eglfs` panel — and it follows the window across monitors.**
 
-[![Release](https://img.shields.io/badge/release-3.2.0-1d4ed8.svg)](CHANGELOG.md)
+[![Release](https://img.shields.io/badge/release-3.3.0-1d4ed8.svg)](CHANGELOG.md)
 [![Qt](https://img.shields.io/badge/Qt-5.12%2B%20%7C%206.x-15803d.svg)](#install)
 [![Platforms](https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android%20%7C%20iOS%20%7C%20embedded-f59e0b.svg)](#where-values-come-from)
 [![License](https://img.shields.io/badge/license-Apache%202.0-15803d.svg)](LICENSE)

@@ -1,5 +1,5 @@
 // AppDimens for Qt 5.12+ and Qt 6 — Widgets, QML/Qt Quick, desktop, Android, iOS, embedded.
-// Version 3.2.0 · Apache-2.0 · https://github.com/bodenberg/appdimens-qt
+// Version 3.3.0 · Apache-2.0 · https://github.com/bodenberg/appdimens-qt
 //
 //   QML:      width: 120 * AppDimens.sdp;  font.pixelSize: 14 * AppDimens.ssp
 //   Widgets:  auto *ad = new AppDimens::Scope(window); ad->bindStyleSheet(w, "QPushButton{padding:8sdp;font-size:14ssp}");

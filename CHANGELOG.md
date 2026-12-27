@@ -1,6 +1,6 @@
 # Changelog
 
-## Latest — in production (`main`)
+## 3.3.0 — not published yet
 - New example app, `examples/showcase`: every feature on six pages, with Widgets and in QML; `--check` tests them and saves the screens.
 - Fixed: `font-size: 14ssp` in `bindStyleSheet()` / `styleSheet()` had no effect on most windows, because Qt ignores a font size with decimals; font sizes are now whole pixels.
 - Passes all 15,360 cases of the AppDimens [conformance kit](https://github.com/bodenberg/appdimens/tree/main/conformance), checked in CI (`tests/conformance`).
