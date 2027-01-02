@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(appdimens-qt VERSION 3.2.0 LANGUAGES C CXX)
+project(appdimens-qt VERSION 3.3.0 LANGUAGES C CXX)
 
 set(APPDIMENS_QT_MAJOR "" CACHE STRING "Force Qt major version (5 or 6); empty = prefer 6")
 option(APPDIMENS_QT_BUILD_TESTS "Build tests" ON)
